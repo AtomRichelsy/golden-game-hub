@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -75,20 +75,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Sunny Arcade — little games, big smiles" },
+      { name: "description", content: "A cozy corner for quick, feel-good games." },
+      { property: "og:title", content: "Sunny Arcade — little games, big smiles" },
+      { property: "og:description", content: "A cozy corner for quick, feel-good games." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
@@ -120,11 +115,35 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    setReady(true);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="site-shell">
+        {ready && <span data-testid="arcade-ready" className="sr-only">Arcade ready</span>}
+        <header className="site-header">
+          <Link to="/" className="brand-wordmark" aria-label="Sunny Arcade home">
+            sunny<span>arcade</span><span className="brand-dot">.</span>
+          </Link>
+          <nav className="site-nav" aria-label="Games">
+            <Link to="/" className="nav-home">The arcade</Link>
+            <Link to="/games/tic-tac-toe">Tic tac toe</Link>
+            <Link to="/games/wordle">Wordle</Link>
+            <Link to="/games/pong">Pong</Link>
+          </nav>
+          <span className="header-note"><span aria-hidden="true">✦</span> A little play goes a long way</span>
+        </header>
+        <Outlet />
+        <footer className="site-footer">
+          <Link to="/" className="footer-wordmark">sunny arcade<span>.</span></Link>
+          <p>Made for little breaks and big smiles.</p>
+          <span className="footer-sun" aria-hidden="true">☼</span>
+        </footer>
+      </div>
     </QueryClientProvider>
   );
 }

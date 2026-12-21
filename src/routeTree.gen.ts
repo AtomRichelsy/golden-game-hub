@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GamesPongRouteImport } from './routes/games.pong'
+import { Route as GamesTicTacToeRouteImport } from './routes/games.tic-tac-toe'
+import { Route as GamesWordleRouteImport } from './routes/games.wordle'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GamesPongRoute = GamesPongRouteImport.update({
+  id: '/games/pong',
+  path: '/games/pong',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesTicTacToeRoute = GamesTicTacToeRouteImport.update({
+  id: '/games/tic-tac-toe',
+  path: '/games/tic-tac-toe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesWordleRoute = GamesWordleRouteImport.update({
+  id: '/games/wordle',
+  path: '/games/wordle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/games/pong': typeof GamesPongRoute
+  '/games/tic-tac-toe': typeof GamesTicTacToeRoute
+  '/games/wordle': typeof GamesWordleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/games/pong': typeof GamesPongRoute
+  '/games/tic-tac-toe': typeof GamesTicTacToeRoute
+  '/games/wordle': typeof GamesWordleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/games/pong': typeof GamesPongRoute
+  '/games/tic-tac-toe': typeof GamesTicTacToeRoute
+  '/games/wordle': typeof GamesWordleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/games/pong' | '/games/tic-tac-toe' | '/games/wordle'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/games/pong' | '/games/tic-tac-toe' | '/games/wordle'
+  id: '__root__' | '/' | '/games/pong' | '/games/tic-tac-toe' | '/games/wordle'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GamesPongRoute: typeof GamesPongRoute
+  GamesTicTacToeRoute: typeof GamesTicTacToeRoute
+  GamesWordleRoute: typeof GamesWordleRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/games/pong': {
+      id: '/games/pong'
+      path: '/games/pong'
+      fullPath: '/games/pong'
+      preLoaderRoute: typeof GamesPongRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/tic-tac-toe': {
+      id: '/games/tic-tac-toe'
+      path: '/games/tic-tac-toe'
+      fullPath: '/games/tic-tac-toe'
+      preLoaderRoute: typeof GamesTicTacToeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games/wordle': {
+      id: '/games/wordle'
+      path: '/games/wordle'
+      fullPath: '/games/wordle'
+      preLoaderRoute: typeof GamesWordleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GamesPongRoute: GamesPongRoute,
+  GamesTicTacToeRoute: GamesTicTacToeRoute,
+  GamesWordleRoute: GamesWordleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
